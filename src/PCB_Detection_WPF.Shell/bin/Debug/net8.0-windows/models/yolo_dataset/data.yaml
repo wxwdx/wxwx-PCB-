@@ -1,0 +1,24 @@
+train: C:/Users/ASUS/Desktop/逆向/PCB_Detection_WPF/src/PCB_Detection_WPF.Shell/bin/Debug/net8.0-windows/models/yolo_dataset/train
+val: C:/Users/ASUS/Desktop/逆向/PCB_Detection_WPF/src/PCB_Detection_WPF.Shell/bin/Debug/net8.0-windows/models/yolo_dataset/val
+test: C:/Users/ASUS/Desktop/逆向/PCB_Detection_WPF/src/PCB_Detection_WPF.Shell/bin/Debug/net8.0-windows/models/yolo_dataset/test
+
+nc: 18
+names:
+  0: MissingHole
+  1: MouseBite
+  2: OpenCircuit
+  3: Short
+  4: Spur
+  5: CopperExposure
+  6: SolderBall
+  7: MissingComponent
+  8: Misalignment
+  9: Tombstone
+  10: Bridging
+  11: PinHole
+  12: Cracks
+  13: Delamination
+  14: Warping
+  15: Oxidation
+  16: Scratches
+  17: Contamination

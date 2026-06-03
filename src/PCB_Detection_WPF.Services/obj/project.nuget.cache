@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "dgSpecHash": "waz79lp6bIc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\王翔\\.nuget\\packages\\microsoft.ml.onnxruntime\\1.18.0\\microsoft.ml.onnxruntime.1.18.0.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\microsoft.ml.onnxruntime.managed\\1.18.0\\microsoft.ml.onnxruntime.managed.1.18.0.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\opencvsharp4\\4.10.0.20240615\\opencvsharp4.4.10.0.20240615.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\opencvsharp4.runtime.win\\4.10.0.20240615\\opencvsharp4.runtime.win.4.10.0.20240615.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\stub.system.data.sqlite.core.netstandard\\1.0.118\\stub.system.data.sqlite.core.netstandard.1.0.118.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\system.data.sqlite.core\\1.0.118\\system.data.sqlite.core.1.0.118.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\windowsapicodepack-core\\1.1.1\\windowsapicodepack-core.1.1.1.nupkg.sha512",
+    "C:\\Users\\王翔\\.nuget\\packages\\windowsapicodepack-shell\\1.1.1\\windowsapicodepack-shell.1.1.1.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "PCB_Detection_WPF.Services 依赖于 OpenCvSharp4 (>= 4.10.0)，但没有找到 OpenCvSharp4 4.10.0。已改为解析 OpenCvSharp4 4.10.0.20240615。",
+      "projectPath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "libraryId": "OpenCvSharp4",
+      "targetGraphs": [
+        "net8.0-windows7.0"
+      ]
+    },
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "PCB_Detection_WPF.Services 依赖于 OpenCvSharp4.runtime.win (>= 4.10.0)，但没有找到 OpenCvSharp4.runtime.win 4.10.0。已改为解析 OpenCvSharp4.runtime.win 4.10.0.20240615。",
+      "projectPath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "libraryId": "OpenCvSharp4.runtime.win",
+      "targetGraphs": [
+        "net8.0-windows7.0"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“WindowsAPICodePack-Core 1.1.1”。此包可能与项目不完全兼容。",
+      "projectPath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "libraryId": "WindowsAPICodePack-Core",
+      "targetGraphs": [
+        "net8.0-windows7.0"
+      ]
+    },
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "已使用“.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1”而不是项目目标框架“net8.0-windows7.0”还原包“WindowsAPICodePack-Shell 1.1.1”。此包可能与项目不完全兼容。",
+      "projectPath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\王翔\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+      "libraryId": "WindowsAPICodePack-Shell",
+      "targetGraphs": [
+        "net8.0-windows7.0"
+      ]
+    }
+  ]
+}

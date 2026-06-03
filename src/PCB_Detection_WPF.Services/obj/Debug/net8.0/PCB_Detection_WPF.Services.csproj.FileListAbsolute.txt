@@ -1,0 +1,5 @@
+C:\Users\ASUS\Desktop\逆向\PCB_Detection_WPF\src\PCB_Detection_WPF.Services\obj\Debug\net8.0\PCB_Detection_WPF.Services.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\逆向\PCB_Detection_WPF\src\PCB_Detection_WPF.Services\obj\Debug\net8.0\PCB_Detection_WPF.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\逆向\PCB_Detection_WPF\src\PCB_Detection_WPF.Services\obj\Debug\net8.0\PCB_Detection_WPF.Services.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\逆向\PCB_Detection_WPF\src\PCB_Detection_WPF.Services\obj\Debug\net8.0\PCB_Detection_WPF.Services.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\逆向\PCB_Detection_WPF\src\PCB_Detection_WPF.Services\obj\Debug\net8.0\PCB_Detection_WPF.Services.csproj.CoreCompileInputs.cache

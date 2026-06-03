@@ -1,0 +1,618 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Shell\\PCB_Detection_WPF.Shell.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj",
+        "projectName": "PCB_Detection_WPF.Core",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\PCB_Detection_WPF.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\PCB_Detection_WPF.Infrastructure.csproj",
+        "projectName": "PCB_Detection_WPF.Infrastructure",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\PCB_Detection_WPF.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Wpf": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\PCB_Detection_WPF.Modules.Annotation.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\PCB_Detection_WPF.Modules.Annotation.csproj",
+        "projectName": "PCB_Detection_WPF.Modules.Annotation",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\PCB_Detection_WPF.Modules.Annotation.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Wpf": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\PCB_Detection_WPF.Modules.Detection.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\PCB_Detection_WPF.Modules.Detection.csproj",
+        "projectName": "PCB_Detection_WPF.Modules.Detection",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\PCB_Detection_WPF.Modules.Detection.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Wpf": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\PCB_Detection_WPF.Modules.Login.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\PCB_Detection_WPF.Modules.Login.csproj",
+        "projectName": "PCB_Detection_WPF.Modules.Login",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\PCB_Detection_WPF.Modules.Login.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Wpf": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\PCB_Detection_WPF.Modules.Training.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\PCB_Detection_WPF.Modules.Training.csproj",
+        "projectName": "PCB_Detection_WPF.Modules.Training",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\PCB_Detection_WPF.Modules.Training.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Wpf": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+        "projectName": "PCB_Detection_WPF.Services",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "System.Drawing.Common": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "WindowsAPICodePack-Shell": {
+              "target": "Package",
+              "version": "[1.1.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Shell\\PCB_Detection_WPF.Shell.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Shell\\PCB_Detection_WPF.Shell.csproj",
+        "projectName": "PCB_Detection_WPF.Shell",
+        "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Shell\\PCB_Detection_WPF.Shell.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Shell\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Core\\PCB_Detection_WPF.Core.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\PCB_Detection_WPF.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Infrastructure\\PCB_Detection_WPF.Infrastructure.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\PCB_Detection_WPF.Modules.Annotation.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Annotation\\PCB_Detection_WPF.Modules.Annotation.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\PCB_Detection_WPF.Modules.Detection.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Detection\\PCB_Detection_WPF.Modules.Detection.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\PCB_Detection_WPF.Modules.Login.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Login\\PCB_Detection_WPF.Modules.Login.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\PCB_Detection_WPF.Modules.Training.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Modules.Training\\PCB_Detection_WPF.Modules.Training.csproj"
+              },
+              "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj": {
+                "projectPath": "C:\\Users\\ASUS\\Desktop\\逆向\\PCB_Detection_WPF\\src\\PCB_Detection_WPF.Services\\PCB_Detection_WPF.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Prism.Unity": {
+              "target": "Package",
+              "version": "[8.1.97, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

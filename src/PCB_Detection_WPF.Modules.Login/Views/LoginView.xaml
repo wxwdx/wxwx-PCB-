@@ -1,0 +1,75 @@
+
+<UserControl x:Class="PCB_Detection_WPF.Modules.Login.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             Width="400" Height="300">
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="PCB缺陷检测系统" FontSize="24" FontWeight="Bold" Foreground="#2196F3"/>
+            <TextBlock Text="PCB Defect Detection System" FontSize="12" Foreground="#757575" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <Label Content="用户名" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding Username}" 
+                         Width="320" Height="35" 
+                         Padding="10"
+                         BorderBrush="#E0E0E0"
+                         BorderThickness="1"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                <Label Content="密码" Margin="0,0,0,5"/>
+                <PasswordBox Password="{Binding Password}" 
+                             Width="320" Height="35" 
+                             Padding="10"
+                             BorderBrush="#E0E0E0"
+                             BorderThickness="1"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
+                <RadioButton Content="在线模式" IsChecked="{Binding IsOnlineMode}" Margin="0,0,20,0"/>
+                <RadioButton Content="离线模式" IsChecked="{Binding IsOfflineMode}"/>
+            </StackPanel>
+
+            <Button Grid.Row="3" Content="登录" 
+                    Width="320" Height="40"
+                    Background="#2196F3"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Command="{Binding LoginCommand}">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1976D2"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#F5F5F5">
+            <StatusBarItem HorizontalAlignment="Center">
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#757575" FontSize="12"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

@@ -1,0 +1,68 @@
+
+<UserControl x:Class="PCB_Detection_WPF.Modules.Annotation.Views.AnnotationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ToolBar Grid.Row="0" Background="#E0E0E0">
+            <Button Content="打开图像" Command="{Binding OpenImageCommand}" Width="80"/>
+            <Button Content="保存标注" Command="{Binding SaveAnnotationCommand}" Width="80"/>
+            <Separator/>
+            <Button Content="矩形标注" Command="{Binding SetRectangleModeCommand}" Width="80"/>
+            <Button Content="多边形标注" Command="{Binding SetPolygonModeCommand}" Width="80"/>
+            <Button Content="选择" Command="{Binding SetSelectModeCommand}" Width="60"/>
+            <Button Content="删除" Command="{Binding DeleteAnnotationCommand}" Width="60"/>
+            <Separator/>
+            <ComboBox ItemsSource="{Binding DefectTypes}" 
+                      SelectedItem="{Binding SelectedDefectType}" 
+                      Width="120"/>
+            <Separator/>
+            <Button Content="上一张" Command="{Binding PreviousImageCommand}" Width="60"/>
+            <Button Content="下一张" Command="{Binding NextImageCommand}" Width="60"/>
+        </ToolBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F5F5F5" BorderThickness="0,0,1,0" BorderBrush="#E0E0E0">
+                <StackPanel>
+                    <TextBlock Text="图像列表" FontWeight="Bold" Margin="10,10,0,5"/>
+                    <ListBox ItemsSource="{Binding ImageList}" 
+                             SelectedItem="{Binding SelectedImage}"
+                             DisplayMemberPath="FileName"
+                             Height="300" Margin="5"/>
+                    <TextBlock Text="标注列表" FontWeight="Bold" Margin="10,10,0,5"/>
+                    <ListBox ItemsSource="{Binding Annotations}" 
+                             DisplayMemberPath="DefectType"
+                             Height="200" Margin="5"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White">
+                <Grid>
+                    <Image x:Name="imageControl" Stretch="Uniform" Margin="10"/>
+                    <Canvas x:Name="annotationCanvas" Margin="10"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding AnnotationCount}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

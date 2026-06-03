@@ -1,0 +1,118 @@
+
+<UserControl x:Class="PCB_Detection_WPF.Modules.Training.Views.TrainingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ToolBar Grid.Row="0" Background="#E0E0E0">
+            <Button Content="选择数据集" Command="{Binding SelectDatasetCommand}" Width="100"/>
+            <Button Content="选择输出路径" Command="{Binding SelectOutputCommand}" Width="100"/>
+            <Separator/>
+            <Button Content="开始训练" Command="{Binding StartTrainingCommand}" Width="80"/>
+            <Button Content="停止训练" Command="{Binding StopTrainingCommand}" Width="80"/>
+        </ToolBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F5F5F5" BorderThickness="0,0,1,0" BorderBrush="#E0E0E0">
+                <StackPanel>
+                    <TextBlock Text="训练参数" FontWeight="Bold" Margin="10,10,0,10"/>
+                    
+                    <StackPanel Margin="10">
+                        <Label Content="模型类型"/>
+                        <ComboBox ItemsSource="{Binding ModelTypes}" SelectedItem="{Binding SelectedModelType}" Margin="0,5,0,10"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="训练轮数"/>
+                        <TextBox Text="{Binding Epochs}" Width="100" Margin="0,5,0,10"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="学习率"/>
+                        <TextBox Text="{Binding LearningRate}" Width="100" Margin="0,5,0,10"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="批次大小"/>
+                        <TextBox Text="{Binding BatchSize}" Width="100" Margin="0,5,0,10"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="训练集比例 (trainval 内 train:val)"/>
+                        <TextBox Text="{Binding TrainRatio}" Width="100" Margin="0,5,0,5"
+                                 ToolTip="仅作用于出现在 trainval（或 extended）名单中的样本；test.txt 中的条目仍进 test 集。"/>
+                        <TextBlock Text="测试集由 ImageSets/Main/test.txt 决定；未在 trainval 的图按哈希进 train 或 val。" 
+                                   FontSize="11" Foreground="#555" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="转换样本上限 (0=全部)"/>
+                        <TextBox Text="{Binding MaxImagesForConversion}" Width="100" Margin="0,5,0,5"
+                                 ToolTip="无 pair_manifest.csv 时，从全部 XML 随机抽 N 张做 VOC→YOLO，便于试训。"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="划分随机种子"/>
+                        <TextBox Text="{Binding SplitRandomSeed}" Width="100" Margin="0,5,0,5"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10" Orientation="Vertical">
+                        <CheckBox Content="优先使用 trainval_extended.txt" IsChecked="{Binding PreferTrainvalExtended}"
+                                  ToolTip="若 VOC2007/ImageSets/Main 下存在该文件，则用它替代 trainval.txt 做 train/val 名单（需自行生成）。"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10" Orientation="Horizontal">
+                        <CheckBox Content="数据增强" IsChecked="{Binding UseAugmentation}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="数据集信息" FontWeight="Bold" Margin="10,20,0,10"/>
+                    <TextBlock Text="{Binding DatasetInfo}" Margin="10,5,10,5"/>
+                    
+                    <StackPanel Margin="10">
+                        <Label Content="输出路径"/>
+                        <TextBox Text="{Binding OutputPath}" IsReadOnly="True" Margin="0,5,0,5"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBox Grid.Row="0" Text="{Binding TrainingLog}" 
+                             IsReadOnly="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Margin="10"/>
+                    
+                    <ProgressBar Grid.Row="1" Value="{Binding Progress}" 
+                                 Height="20" Margin="10"
+                                 IsIndeterminate="{Binding IsTraining}"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding TrainingStats}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

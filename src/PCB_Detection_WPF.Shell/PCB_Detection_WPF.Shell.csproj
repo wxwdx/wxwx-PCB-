@@ -1,0 +1,29 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PCB_Detection_WPF.Core\PCB_Detection_WPF.Core.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Services\PCB_Detection_WPF.Services.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Infrastructure\PCB_Detection_WPF.Infrastructure.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Modules.Login\PCB_Detection_WPF.Modules.Login.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Modules.Annotation\PCB_Detection_WPF.Modules.Annotation.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Modules.Training\PCB_Detection_WPF.Modules.Training.csproj" />
+    <ProjectReference Include="..\PCB_Detection_WPF.Modules.Detection\PCB_Detection_WPF.Modules.Detection.csproj" />
+    <PackageReference Include="Prism.Unity" Version="8.1.97" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="yolo_train.py">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Scripts\yolo_train.py">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

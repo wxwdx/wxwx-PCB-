@@ -1,0 +1,135 @@
+<Window x:Class="PCB_Detection_WPF.Shell.TrainingDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="模型训练" Height="620" Width="620" WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="数据集路径:" Margin="5"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="DatasetPathTextBox" Margin="5" IsReadOnly="True"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="输出路径:" Margin="5"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="OutputPathTextBox" Margin="5" IsReadOnly="True"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="模型类型:" Margin="5"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" x:Name="ModelTypeComboBox" Margin="5" SelectedIndex="0">
+            <ComboBoxItem>yolov8n</ComboBoxItem>
+            <ComboBoxItem>yolov8s</ComboBoxItem>
+            <ComboBoxItem>yolov8m</ComboBoxItem>
+            <ComboBoxItem>yolov8l</ComboBoxItem>
+            <ComboBoxItem>yolov8x</ComboBoxItem>
+            <ComboBoxItem>yolov11n</ComboBoxItem>
+            <ComboBoxItem>yolov11s</ComboBoxItem>
+            <ComboBoxItem>yolov11m</ComboBoxItem>
+            <ComboBoxItem>yolov11l</ComboBoxItem>
+            <ComboBoxItem>yolov11x</ComboBoxItem>
+        </ComboBox>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="训练轮数:" Margin="5"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="EpochsTextBox" Margin="5" Text="50"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="学习率:" Margin="5"/>
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="LearningRateTextBox" Margin="5" Text="0.001"/>
+
+        <Label Grid.Row="5" Grid.Column="0" Content="批大小:" Margin="5"/>
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="BatchSizeTextBox" Margin="5" Text="16"/>
+
+        <Label Grid.Row="6" Grid.Column="0" Content="train:val 比例:" Margin="5"
+               ToolTip="对 trainval（或 extended）名单内样本按哈希划分；test.txt 仍进测试集。"/>
+        <TextBox Grid.Row="6" Grid.Column="1" x:Name="TrainRatioTextBox" Margin="5" Text="0.8"/>
+
+        <Label Grid.Row="7" Grid.Column="0" Content="转换样本上限:" Margin="5"
+               ToolTip="0=全部；否则随机抽 N 张 XML（无 pair_manifest 时）。"/>
+        <TextBox Grid.Row="7" Grid.Column="1" x:Name="MaxImagesTextBox" Margin="5" Text="0"/>
+
+        <Label Grid.Row="8" Grid.Column="0" Content="随机种子:" Margin="5"/>
+        <TextBox Grid.Row="8" Grid.Column="1" x:Name="SplitSeedTextBox" Margin="5" Text="42"/>
+
+        <CheckBox Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" x:Name="PreferExtendedCheckBox" Margin="5"
+                  Content="优先使用 trainval_extended.txt（若存在）" IsChecked="True"/>
+
+        <Label Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Content="训练进度:" Margin="5"/>
+        <ProgressBar Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" x:Name="ProgressBar" Height="20" Margin="5" />
+
+        <Label Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="2" Content="训练日志:" Margin="5"/>
+        <TextBox Grid.Row="13" Grid.Column="0" Grid.ColumnSpan="2" x:Name="LogTextBox" Margin="5" 
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" 
+                 IsReadOnly="True"/>
+
+        <StackPanel Grid.Row="14" Grid.Column="0" Grid.ColumnSpan="2" Margin="5">
+            <CheckBox x:Name="ResumeFromCheckpointCheckBox" Margin="0,0,0,8"
+                      Content="从检查点继续（需存在 last.pt；暂停后自动勾选；勿改输出路径与模型类型）"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="StartButton" Content="开始训练" Width="80" Margin="5" Click="StartButton_Click"
+                    Background="Transparent" BorderBrush="#FFC0C0C0" BorderThickness="1"
+                    Foreground="Black" Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFE0E0E0"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFD0D0D0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button x:Name="PauseTrainingButton" Content="暂停训练" Width="80" Margin="5" Click="PauseTrainingButton_Click"
+                    IsEnabled="False"
+                    Background="Transparent" BorderBrush="#FFC0C0C0" BorderThickness="1"
+                    Foreground="Black" Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFE0E0E0"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFD0D0D0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button x:Name="CancelButton" Content="取消" Width="80" Margin="5" Click="CancelButton_Click"
+                    Background="Transparent" BorderBrush="#FFC0C0C0" BorderThickness="1"
+                    Foreground="Black" Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFE0E0E0"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFD0D0D0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

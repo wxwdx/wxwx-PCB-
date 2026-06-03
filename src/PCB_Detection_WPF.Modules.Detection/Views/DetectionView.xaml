@@ -1,0 +1,164 @@
+
+<UserControl x:Class="PCB_Detection_WPF.Modules.Detection.Views.DetectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:views="clr-namespace:PCB_Detection_WPF.Modules.Detection.Views"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ToolBar Grid.Row="0" Background="#E0E0E0">
+            <Button Content="打开图像" Command="{Binding OpenImageCommand}" Width="80"/>
+            <Button Content="选择模型" Command="{Binding SelectModelCommand}" Width="80"/>
+            <Separator/>
+            <ComboBox ItemsSource="{Binding DetectionMethods}" 
+                      SelectedItem="{Binding SelectedDetectionMethod}" 
+                      Width="120"/>
+            <Separator/>
+            <CheckBox Content="自动检测" IsChecked="{Binding AutoDetectEnabled}" Width="80"/>
+            <CheckBox Content="检测后对比人工标注" IsChecked="{Binding CompareWithGroundTruthAfterDetection}" MinWidth="140"
+                      ToolTip="勾选后，检测完成会用当前结果与 VOC Annotations 中同名 XML 对比（至少含一个标注框才参与），汇总 P/R/F1；不重复推理。规则与下方 IoU、对比最低置信度及「对比 VOC 标注」一致。"/>
+            <Separator/>
+            <Button Content="开始检测" Command="{Binding StartDetectionCommand}" Width="80"/>
+            <Button Content="停止检测" Command="{Binding StopDetectionCommand}" Width="80"/>
+            <Button Content="批量检测" Command="{Binding BatchDetectionCommand}" Width="80"/>
+            <Button Content="清除选择" Command="{Binding ClearImageSelectionCommand}" Width="72"
+                    ToolTip="取消列表高亮后，「开始检测」将检测全部图像"/>
+            <Button Content="导出可视化" Command="{Binding ExportVisualizationsCommand}" Width="90"
+                    ToolTip="将每张图的检测框绘制为 *_viz 图并生成 detection_viz_manifest.txt"/>
+            <Button Content="对比 VOC 标注" Command="{Binding EvaluateAgainstVocCommand}" Width="110"
+                    ToolTip="对当前列表逐张检测，与上级 Annotations 中同名 XML 对比；汇总 P/R/F1（IoU≥0.5 且类别一致为 TP）"/>
+        </ToolBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F5F5F5" BorderThickness="0,0,1,0" BorderBrush="#E0E0E0">
+                <StackPanel>
+                    <TextBlock Text="检测设置" FontWeight="Bold" Margin="10,10,0,10"/>
+                    
+                    <StackPanel Margin="10">
+                        <Label Content="可用模型"/>
+                        <ListBox ItemsSource="{Binding ModelList}" 
+                                 SelectedItem="{Binding SelectedModel}"
+                                 DisplayMemberPath="Name"
+                                 Height="100" Margin="5"/>
+                        <Button Content="刷新模型列表" Command="{Binding RefreshModelListCommand}" 
+                                Width="150" Margin="5"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="当前模型"/>
+                        <TextBlock Text="{Binding CurrentModelName}" Margin="5,5,5,10" 
+                                   Background="LightGray" Padding="5" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="置信度阈值"/>
+                        <Slider Minimum="0" Maximum="1" Value="{Binding ConfidenceThreshold}" 
+                                Margin="0,5,0,10" TickFrequency="0.1"/>
+                        <TextBlock Text="{Binding ConfidenceThreshold, StringFormat={}{0:P2}}" 
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="NMS阈值"/>
+                        <Slider Minimum="0" Maximum="1" Value="{Binding NmsThreshold}" 
+                                Margin="0,5,0,10" TickFrequency="0.1"/>
+                        <TextBlock Text="{Binding NmsThreshold, StringFormat={}{0:P2}}" 
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="VOC对比 IoU"/>
+                        <Slider Minimum="0.2" Maximum="0.95" Value="{Binding EvalIouThreshold}"
+                                Margin="0,5,0,5" TickFrequency="0.05"
+                                ToolTip="预测框与标注框 IoU≥该值且类别一致算 TP"/>
+                        <TextBlock Text="{Binding EvalIouThreshold, StringFormat={}{0:F2}}"
+                                   HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <Label Content="对比最低置信度"/>
+                        <Slider Minimum="0.05" Maximum="0.95" Value="{Binding EvalMinConfidence}"
+                                Margin="0,5,0,5" TickFrequency="0.05"
+                                ToolTip="评估时计入预测的最低分（可与上方推理置信度分开）"/>
+                        <TextBlock Text="{Binding EvalMinConfidence, StringFormat={}{0:P2}}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <CheckBox Margin="10,8,10,0"
+                              Content="Halcon：参考图平移对齐"
+                              IsChecked="{Binding HalconReferenceTranslationAlign}"
+                              ToolTip="有 *_ref 等参考图时，用相位相关估计平移后再差分；关闭则仅用缩放对齐分辨率"/>
+
+                    <TextBlock Text="图像列表" FontWeight="Bold" Margin="10,20,0,10"/>
+                    <ListBox ItemsSource="{Binding ImageList}" 
+                             SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
+                             DisplayMemberPath="FileName"
+                             Height="200" Margin="5"
+                             ToolTip="未选中列表项时「开始检测」将检测全部图像；选中则仅检测该张。虚线框为 VOC 人工标注，实线为模型预测。"/>
+
+                    <TextBlock Text="检测结果" FontWeight="Bold" Margin="10,10,0,10"/>
+                    <ListBox ItemsSource="{Binding DetectionResults}" 
+                             DisplayMemberPath="DefectTypeName"
+                             Height="150" Margin="5"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Border Grid.Column="0" BorderThickness="1" BorderBrush="#E0E0E0" Margin="10">
+                        <views:AnnotatedImageControl 
+                            Source="{Binding SelectedImageBitmap}" 
+                            Annotations="{Binding SelectedOverlayDefects}"
+                            GroundTruthAnnotations="{Binding SelectedGroundTruthDefects}"
+                            ImageWidth="{Binding SelectedImageWidth}"
+                            ImageHeight="{Binding SelectedImageHeight}"/>
+                    </Border>
+
+                        <Border Grid.Column="1" Background="#F9F9F9" Margin="10">
+                            <StackPanel>
+                                <TextBlock Text="检测统计" FontWeight="Bold" Margin="10,10,0,10"/>
+                                <TextBlock Text="{Binding TotalDefects}" Margin="10,5,10,5"/>
+                                <TextBlock Text="{Binding DefectDistribution}" Margin="10,5,10,5"/>
+                                <TextBlock Text="{Binding ProcessingTime}" Margin="10,5,10,5"/>
+                                <TextBlock Text="{Binding AverageConfidence}" Margin="10,5,10,5"/>
+                                <TextBlock Text="{Binding EvaluationSummary}" Margin="10,12,10,5"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    
+                    <ProgressBar Grid.Row="1" Value="{Binding Progress}" 
+                                 Height="20" Margin="10"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding DetectionMethodInfo}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>
